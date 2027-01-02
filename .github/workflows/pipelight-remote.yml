@@ -4,8 +4,6 @@ on:
   push:
     branches: ["main"]
   pull_request:
-  schedule:
-    - cron: "0 3 * * *"
   workflow_dispatch:
     inputs:
       pipeline:
@@ -19,7 +17,7 @@ on:
       runner:
         description: Runner label
         required: false
-        default: "self-hosted"
+        default: "ubuntu-latest"
       pipelight_ref:
         description: Pipelight ref to build
         required: false
@@ -39,7 +37,7 @@ concurrency:
 jobs:
   pipelight:
     name: pipelight
-    runs-on: ["self-hosted", "linux", "x64"]
+    runs-on: ${{ inputs.runner || 'ubuntu-latest' }}
     timeout-minutes: 120
     steps:
       - name: Checkout
