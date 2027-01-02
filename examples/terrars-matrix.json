@@ -1,0 +1,30 @@
+{
+  "matrix": {
+    "include": [
+      {
+        "name": "terrars",
+        "system": "x86_64-linux",
+        "attr": "githubActions.checks.x86_64-linux.terrars",
+        "os": ["ubuntu-24.04"]
+      },
+      {
+        "name": "terrars",
+        "system": "aarch64-linux",
+        "attr": "githubActions.checks.aarch64-linux.terrars",
+        "os": ["ubuntu-24.04-arm"]
+      },
+      {
+        "name": "terrars",
+        "system": "x86_64-darwin",
+        "attr": "githubActions.checks.x86_64-darwin.terrars",
+        "os": ["macos-14"]
+      },
+      {
+        "name": "terrars",
+        "system": "aarch64-darwin",
+        "attr": "githubActions.checks.aarch64-darwin.terrars",
+        "os": ["macos-14"]
+      }
+    ]
+  }
+}

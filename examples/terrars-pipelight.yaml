@@ -1,0 +1,90 @@
+# Terrars (Rust Terraform) build pipelines for pipelight
+#
+# Terrars generates Terraform configurations from Rust. These pipelines build
+# terrars-based providers/plugins for multiple platforms using pipelight's
+# remote execution and matrix generation.
+#
+# Usage:
+#   pipelight run build-terrars-local
+#   pipelight remote generate --matrix examples/terrars-matrix.json -o terrars-pipelines.yml
+#   pipelight remote install github-actions --schedule "0 2 * * *"
+
+pipelines:
+  - name: build-terrars-local
+    options:
+      remote:
+        provider: local
+    steps:
+      - name: cargo build (native)
+        commands:
+          - cargo build --release
+      - name: cargo test
+        commands:
+          - cargo test --release
+      - name: generate terraform schema
+        commands:
+          - cargo run --release -- --schema > terraform-schema.json
+
+  - name: build-terrars-wasm
+    options:
+      remote:
+        provider: github-actions
+        runner: ubuntu-latest
+        wait: false
+    steps:
+      - name: add wasm target
+        commands:
+          - rustup target add wasm32-unknown-unknown
+      - name: build wasm32
+        commands:
+          - cargo build --target wasm32-unknown-unknown --release
+      - name: upload wasm artifacts
+        commands:
+          - mkdir -p artifacts/wasm
+          - cp target/wasm32-unknown-unknown/release/*.wasm artifacts/wasm/ 2>/dev/null || true
+
+  - name: build-terrars-cross
+    options:
+      remote:
+        provider: github-actions
+        runner: ubuntu-latest
+        wait: true
+        timeout-secs: 3600
+    steps:
+      - name: install cross
+        commands:
+          - cargo install cross --locked 2>/dev/null || true
+      - name: build linux x86_64
+        commands:
+          - cross build --target x86_64-unknown-linux-gnu --release
+      - name: build linux aarch64
+        commands:
+          - cross build --target aarch64-unknown-linux-gnu --release
+      - name: build windows x86_64
+        commands:
+          - cross build --target x86_64-pc-windows-gnu --release
+      - name: build macos x86_64
+        commands:
+          - cross build --target x86_64-apple-darwin --release
+      - name: collect artifacts
+        commands:
+          - mkdir -p artifacts
+          - cp target/*/release/terrars* artifacts/ 2>/dev/null || true
+
+  - name: publish-terrars
+    options:
+      remote:
+        provider: github-actions
+        runner: ubuntu-latest
+        wait: true
+    steps:
+      - name: package
+        commands:
+          - mkdir -p dist
+          - cp -r artifacts/* dist/ 2>/dev/null || true
+      - name: generate checksums
+        commands:
+          - cd dist && sha256sum * > SHA256SUMS 2>/dev/null || true
+      - name: upload release
+        commands:
+          - echo "Release artifacts ready in dist/"
