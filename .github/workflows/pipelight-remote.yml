@@ -1,0 +1,64 @@
+name: pipelight
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+  schedule:
+    - cron: "0 3 * * *"
+  workflow_dispatch:
+    inputs:
+      pipeline:
+        description: Pipeline name, or "all"
+        required: false
+        default: all
+      manifest:
+        description: Pipelight manifest
+        required: false
+        default: pipelight.yml
+      runner:
+        description: Runner label
+        required: false
+        default: "self-hosted"
+      pipelight_ref:
+        description: Pipelight ref to build
+        required: false
+        default: "master"
+      pipelight_repo:
+        description: Pipelight source repository
+        required: false
+        default: "https://github.com/meta-introspector/pipelight.git"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pipelight-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  pipelight:
+    name: pipelight
+    runs-on: ["self-hosted", "linux", "x64"]
+    timeout-minutes: 120
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Run all pipelines
+        if: github.event_name != 'workflow_dispatch' || inputs.pipeline == 'all' || inputs.pipeline == ''
+        uses: ./.github/actions/pipelight
+        with:
+          command: trigger
+          manifest: ${{ inputs.manifest || 'pipelight.yml' }}
+          ref: ${{ inputs.pipelight_ref || 'master' }}
+          repo: ${{ inputs.pipelight_repo || 'https://github.com/meta-introspector/pipelight.git' }}
+
+      - name: Run pipeline
+        if: github.event_name == 'workflow_dispatch' && inputs.pipeline != 'all' && inputs.pipeline != ''
+        uses: ./.github/actions/pipelight
+        with:
+          command: run ${{ inputs.pipeline }}
+          manifest: ${{ inputs.manifest || 'pipelight.yml' }}
+          ref: ${{ inputs.pipelight_ref || 'master' }}
+          repo: ${{ inputs.pipelight_repo || 'https://github.com/meta-introspector/pipelight.git' }}

@@ -1,0 +1,26 @@
+{
+  "checks": {
+    "build": {
+      "x86_64-linux": {
+        "build": "githubActions.checks.x86_64-linux.build"
+      },
+      "aarch64-linux": {
+        "build": "githubActions.checks.aarch64-linux.build"
+      }
+    }
+  },
+  "matrix": {
+    "include": [
+      {
+        "name": "build",
+        "system": "x86_64-linux",
+        "attr": "githubActions.checks.x86_64-linux.build"
+      },
+      {
+        "name": "build",
+        "system": "aarch64-linux",
+        "attr": "githubActions.checks.aarch64-linux.build"
+      }
+    ]
+  }
+}

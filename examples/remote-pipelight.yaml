@@ -1,0 +1,47 @@
+pipelines:
+  - name: ci
+    options:
+      remote:
+        provider: github-actions
+        workflow: .github/workflows/pipelight-remote.yml
+        runner: ubuntu-latest
+        pipelight-ref: master
+        wait: true
+        timeout-secs: 1800
+    steps:
+      - name: checkout
+        commands:
+          - git rev-parse HEAD
+      - name: build
+        commands:
+          - cargo build --release
+      - name: test
+        commands:
+          - cargo test
+
+  - name: build-wasm
+    options:
+      remote:
+        provider: github-actions
+        runner: ubuntu-latest
+        wait: false
+    steps:
+      - name: build wasm32
+        commands:
+          - cargo build --target wasm32-unknown-unknown --release
+      - name: upload artifacts
+        commands:
+          - mkdir -p artifacts
+          - cp -r target/wasm32-unknown-unknown/release/*.wasm artifacts/ 2>/dev/null || true
+
+  - name: local-only
+    options:
+      remote:
+        provider: local
+    steps:
+      - name: list directory
+        commands:
+          - ls
+      - name: get working directory
+        commands:
+          - pwd
