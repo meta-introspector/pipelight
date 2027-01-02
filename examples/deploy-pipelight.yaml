@@ -1,0 +1,104 @@
+# Deploy pipelight + terrars to multiple hosting platforms
+#
+# These pipelines provision infrastructure with terrars and deploy artifacts
+# to GitHub Pages, Vercel, Hugging Face Spaces, and AWS (S3/CloudFront/Lambda).
+#
+# Usage:
+#   pipelight remote generate --matrix examples/deploy-matrix.json -o deploy-pipelines.yml
+#   pipelight remote install github-actions --schedule "0 4 * * *" --runner ubuntu-latest
+
+pipelines:
+  - name: deploy-pages-wasm
+    options:
+      remote:
+        provider: github-actions
+        runner: ubuntu-latest
+        wait: true
+        timeout-secs: 1800
+    steps:
+      - name: build wasm
+        commands:
+          - cargo build --target wasm32-unknown-unknown --release
+      - name: stage site
+        commands:
+          - mkdir -p dist
+          - cp target/wasm32-unknown-unknown/release/pipelight_wasm.js dist/ 2>/dev/null || true
+          - cp target/wasm32-unknown-unknown/release/pipelight_wasm.wasm dist/ 2>/dev/null || true
+          - cp -r examples/remote-pipelight.yaml dist/ 2>/dev/null || true
+      - name: configure pages
+        commands:
+          - echo pipeline_all > dist/CNAME
+      - name: upload pages artifact
+        commands:
+          - echo "actions/upload-pages-artifact with dist/"
+
+  - name: deploy-vercel
+    options:
+      remote:
+        provider: github-actions
+        runner: ubuntu-latest
+        wait: true
+        timeout-secs: 1800
+    steps:
+      - name: install vercel
+        commands:
+          - npm install -g vercel
+      - name: build
+        commands:
+          - vercel build --prod
+      - name: deploy
+        commands:
+          - vercel deploy --prod --prebuilt
+
+  - name: deploy-huggingface
+    options:
+      remote:
+        provider: github-actions
+        runner: ubuntu-latest
+        wait: true
+        timeout-secs: 1800
+    steps:
+      - name: install huggingface CLI
+        commands:
+          - pip install huggingface_hub
+      - name: upload to HF Space
+        commands:
+          - hf upload meta-introspector/pipelight-space ./ README.md
+
+  - name: provision-aws
+    options:
+      remote:
+        provider: github-actions
+        runner: ubuntu-latest
+        wait: true
+        timeout-secs: 3600
+    steps:
+      - name: terrars plan
+        commands:
+          - terraform init
+          - terraform plan -out=tfplan
+      - name: terrars apply
+        commands:
+          - terraform apply tfplan
+      - name: aws s3 sync deploy
+        commands:
+          - aws s3 sync dist/ s3://pipelight-site --delete
+
+  - name: deploy-all
+    options:
+      remote:
+        provider: github-actions
+        runner: ubuntu-latest
+        wait: true
+        timeout-secs: 3600
+    steps:
+      - name: build wasm
+        commands:
+          - cargo build --target wasm32-unknown-unknown --release
+      - name: prepare dist
+        commands:
+          - mkdir -p dist
+          - cp target/wasm32-unknown-unknown/release/*.wasm dist/ 2>/dev/null || true
+      - name: deploy to all platforms
+        commands:
+          - echo "deploy to pages, vercel, huggingface, aws"
