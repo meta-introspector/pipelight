@@ -34,7 +34,7 @@ inputs:
 runs:
   using: composite
   steps:
-    - uses: meta-introspector/pipelight/.github/actions/pipelight-action@master
+    - uses: meta-introspector/pipelight/pipelight-action@master
       with:
         command: ${{ inputs.command }}
         manifest: ${{ inputs.manifest }}

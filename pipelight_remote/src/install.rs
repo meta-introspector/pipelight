@@ -388,7 +388,7 @@ inputs:
 runs:
   using: composite
   steps:
-    - uses: meta-introspector/pipelight/.github/actions/pipelight-action@@@ACTION_REF@@
+    - uses: meta-introspector/pipelight/pipelight-action@@@ACTION_REF@@
       with:
         command: ${{ inputs.command }}
         manifest: ${{ inputs.manifest }}
