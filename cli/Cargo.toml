@@ -12,10 +12,12 @@ templates = { path = "../templates" }
 pipelight_utils = { path = "../pipelight_utils" }
 pipelight_exec = { path = "../pipelight_exec" }
 pipelight_watcher = { path = "../pipelight_watcher" }
+pipelight-remote = { path = "../pipelight_remote" }
 pipelight_error = { version = "0.2.10", path = "../pipelight_error" }
 pipelight_teleport = { path = "../pipelight_teleport" }
 pipelight_git = { path = "../pipelight_git" }
 cast = { path = "../cast" }
+matrix2pipelight = { git = "https://github.com/meta-introspector/wasm-actions.git", rev = "3136bd1d4e0644641e7dcae440aa1d67c7482db3" }
 
 # chrono = { version = "0.4.38", features = ["serde"] }
 owo-colors = { version = "4.2.2", features = ["supports-colors"] }
@@ -48,10 +50,12 @@ templates = { path = "../templates" }
 pipelight_utils = { path = "../pipelight_utils" }
 pipelight_exec = { path = "../pipelight_exec" }
 pipelight_watcher = { path = "../pipelight_watcher" }
+pipelight-remote = { path = "../pipelight_remote" }
 pipelight_error = { version = "0.2.10", path = "../pipelight_error" }
 pipelight_teleport = { path = "../pipelight_teleport" }
 pipelight_git = { path = "../pipelight_git" }
 cast = { path = "../cast" }
+matrix2pipelight = { git = "https://github.com/meta-introspector/wasm-actions.git", rev = "3136bd1d4e0644641e7dcae440aa1d67c7482db3" }
 
 # chrono = { version = "0.4.38", features = ["serde"] }
 owo-colors = { version = "4.2.2", features = ["supports-colors"] }

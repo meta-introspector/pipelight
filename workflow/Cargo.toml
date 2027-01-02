@@ -15,6 +15,7 @@ pipelight_git = { path = "../pipelight_git" }
 pipelight_exec = { path = "../pipelight_exec" }
 pipelight_error = { path = "../pipelight_error" }
 cast = { path = "../cast" }
+pipelight-remote = { path = "../pipelight_remote" }
 
 
 serde = { version = "1.0.208", features = ["derive"] }

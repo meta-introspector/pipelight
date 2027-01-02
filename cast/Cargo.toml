@@ -12,6 +12,7 @@ log.workspace = true
 pipelight_error = { path = "../pipelight_error" }
 pipelight_exec = { path = "../pipelight_exec" }
 pipelight_utils = { path = "../pipelight_utils" }
+pipelight-remote = { path = "../pipelight_remote" }
 
 serde = { version = "1.0.208", features = ["derive"] }
 serde_json = "1.0.125"

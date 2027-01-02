@@ -1,5 +1,11 @@
 # Task: matrix2pipelight for meta-introspector/wasm-actions
 
+> **Status note for the pipelight integration:** the canonical PR commit is
+> `3136bd1` on `feat/matrix2pipelight` (PR #1). Earlier notes referencing
+> `fb698e7` or `/tmp` paths are superseded. The crate is now consumed by
+> pipelight as a git dependency and exposed as `pipelight remote generate`;
+> see `REMOTE_EXECUTION.md`.
+
 This file is a handover from the pipelight session to the new wasm-actions
 session. The implementation is complete and validated locally; only the push
 and pull request were not done because the pipelight session had no write
@@ -25,11 +31,13 @@ toolchain is available locally, so do not run `lake build`.
 ## Status
 
 - Implementation is complete on branch `feat/matrix2pipelight`, commit
-  `fb698e7` ("feat: add matrix2pipelight to generate pipelight manifests").
+  `3136bd1` ("feat: add matrix2pipelight to generate pipelight manifests"),
+  opened as PR #1 against `main`.
 - The working clone was `/tmp/kilo-work/wasm-actions`; `/tmp` may not persist
-  into the new session.
+  into a new session.
 - Durable patch: `/artifacts/matrix2pipelight.patch` (generated with
-  `git format-patch main..feat/matrix2pipelight`).
+  `git format-patch main..feat/matrix2pipelight`); it may not persist across
+  sessions. The PR branch/commit is canonical.
 - Push/PR was blocked in that session by credentials (see "Blockers" below).
   No repository was pushed or modified there.
 
@@ -131,26 +139,23 @@ matrix2pipelight [OPTIONS] <MATRIX>
 
 ## Applying the work in the new session
 
-If `/tmp/kilo-work/wasm-actions` still exists:
+The canonical source is PR #1 branch `feat/matrix2pipelight` at commit
+`3136bd1`. In pipelight the crate is already pinned as a git dependency in
+`cli/Cargo.toml`; use `pipelight remote generate` to generate manifests.
 
-```console
-cd /tmp/kilo-work/wasm-actions
-git status --short
-git log --oneline -1   # expect fb698e7 on feat/matrix2pipelight
-```
-
-Otherwise apply the durable patch to a fresh clone:
+For a standalone checkout:
 
 ```console
 git clone https://github.com/meta-introspector/wasm-actions.git /tmp/wasm-actions
 cd /tmp/wasm-actions
-git checkout -b feat/matrix2pipelight
-git apply /artifacts/matrix2pipelight.patch
-# or: git am /artifacts/matrix2pipelight.patch  (preserves the commit)
+git fetch origin feat/matrix2pipelight
+git checkout 3136bd1d4e0644641e7dcae440aa1d67c7482db3
 ```
 
-If `/artifacts/matrix2pipelight.patch` is also unavailable, re-implement from
-the specification above; the design is small and fully described.
+If the PR branch is unavailable, apply the durable patch to a fresh clone
+(from `git format-patch main..feat/matrix2pipelight`); the patch may not
+persist across sessions. Otherwise re-implement from the specification above;
+the design is small and fully described.
 
 ## Build/test/validation
 
@@ -191,7 +196,7 @@ Validation results from the previous session:
 
 - `cargo fmt --all -- --check`: clean
 - `cargo clippy -p matrix2pipelight --all-targets -- -D warnings`: clean
-- `cargo test --locked -p matrix2pipelight`: 10 passed, 0 failed
+- `cargo test --locked -p matrix2pipelight`: 17 passed, 0 failed
 - `cargo check --target wasm32-unknown-unknown -p matrix2pipelight --lib`: pass
 - `cargo build --release --locked -p matrix2pipelight`: pass
 
