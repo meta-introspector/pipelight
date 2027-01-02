@@ -12,6 +12,7 @@ members = [
   "pipelight_teleport",
   ## Watchexec sane and reusable configuration.
   "pipelight_watcher",
+  "pipelight_remote",
   ## A templating crate for default pipelight configuration generation
   "templates",
 

@@ -12,21 +12,21 @@ use pipelight_utils::globals::LOGGER;
 use miette::{Error, Result};
 
 /*
-* Run strict
-* A pipeline can be run in 2 modes(srtict or loose).
-*
-* I forgot the difference between them. Fuck.
-*
-* But one is used to be launced from the background watcher,
-* and the other from the command line
-*
-*/
+ * Run strict
+ * A pipeline can be run in 2 modes(srtict or loose).
+ *
+ * I forgot the difference between them. Fuck.
+ *
+ * But one is used to be launced from the background watcher,
+ * and the other from the command line
+ *
+ */
 pub fn launch() -> Result<()> {
     let mut args = CLI.lock().unwrap().clone();
 
     // Retrieve command line args
     let name: String;
-    match args.commands {
+    match args.commands.clone() {
         Commands::PostCommands(PostCommands::DetachableCommands(DetachableCommands::Run(e))) => {
             name = e.name.unwrap();
         }
@@ -58,6 +58,11 @@ pub fn launch() -> Result<()> {
                 LOGGER.lock().unwrap().set_level(&level_filter)?;
             }
         }
+    }
+
+    // Transparent remote handoff.
+    if let Some(()) = crate::remote_exec::transparent::maybe_run(&pipeline, &args)? {
+        return Ok(());
     }
 
     // Action

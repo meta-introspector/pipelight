@@ -38,8 +38,19 @@
         pkgs = import nixpkgs {
           inherit system overlays;
         };
+        pipelight = pkgs.callPackage ./package.nix {};
       in {
-        packages.default = pkgs.callPackage ./package.nix {};
+        packages.default = pipelight;
+        # Explicit alias for users who only want the remote-install CLI.
+        packages.pipelight-remote = pipelight;
+        apps.default = {
+          type = "app";
+          program = "${pipelight}/bin/pipelight";
+        };
+        apps.pipelight-remote = {
+          type = "app";
+          program = "${pipelight}/bin/pipelight";
+        };
         devShells.default = pkgs.callPackage ./shell.nix {};
       };
     };

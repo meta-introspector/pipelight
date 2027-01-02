@@ -1,6 +1,7 @@
 // Traits implementation
 pub mod display;
 pub mod from_string;
+pub mod remote;
 
 // Clap - command line lib
 use clap::{Parser, Subcommand, ValueHint};
@@ -113,6 +114,9 @@ pub enum PreCommands {
 
     #[command(arg_required_else_help = true)]
     Disable(Toggle),
+    /// Remote execution: install, run or generate
+    #[command(arg_required_else_help = true)]
+    Remote(remote::Remote),
 }
 
 #[derive(Debug, Clone, Eq, PartialEq, Parser)]

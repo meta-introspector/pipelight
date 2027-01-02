@@ -17,8 +17,8 @@ use rustix::process::{getpgid, getpid, getsid, Pid};
 use strum::EnumIter;
 
 /**
-* Options to tweak global pipelines behavior
-*/
+ * Options to tweak global pipelines behavior
+ */
 #[derive(Default, Debug, Serialize, Deserialize, Clone, Eq, PartialEq)]
 pub struct ConfigOpts {
     // Wheteher the pipeline should be attached or detached from the standard I/O
@@ -62,6 +62,8 @@ pub struct PipelineOpts {
     // when triggered by a git hook.
     pub attach: Option<bool>,
     pub log_level: Option<LevelFilter>,
+    /// Remote execution target.
+    pub remote: Option<pipelight_remote::RemoteConfig>,
 }
 
 #[derive(Debug, Serialize, Deserialize, Clone, Eq, PartialEq)]

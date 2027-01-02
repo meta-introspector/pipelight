@@ -43,6 +43,8 @@ pub struct PipelineOpts {
     // when triggered by a git hook.
     pub attach: Option<bool>,
     pub log_level: Option<String>,
+    /// Remote execution target.
+    pub remote: Option<pipelight_remote::RemoteConfig>,
 }
 
 /**

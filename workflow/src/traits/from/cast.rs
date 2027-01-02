@@ -66,6 +66,7 @@ impl From<&cast::PipelineOpts> for PipelineOpts {
         if let Some(attach) = e.attach {
             options.attach = Some(attach);
         }
+        options.remote = e.remote.clone();
         options
     }
 }

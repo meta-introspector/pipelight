@@ -12,7 +12,7 @@ use pipelight_utils::globals::LOGGER;
 // Error Handling
 use super::EXIT_CODE;
 use miette::{Error, Result};
-use std::process::{ExitCode, Termination};
+use std::process::ExitCode;
 
 pub fn launch() -> Result<()> {
     let mut args = CLI.lock().unwrap().clone();
@@ -51,6 +51,11 @@ pub fn launch() -> Result<()> {
                 LOGGER.lock().unwrap().set_level(&level_filter)?;
             }
         }
+    }
+
+    // Transparent remote handoff.
+    if let Some(()) = crate::remote_exec::transparent::maybe_run(&pipeline, &args)? {
+        return Ok(());
     }
 
     if args.attach.is_none() {

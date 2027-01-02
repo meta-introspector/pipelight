@@ -22,6 +22,21 @@ and a deeper understanding.
 
 ![pipelight_demo](https://github.com/pipelight/doc.pipelight/blob/master/public/tapes/gifs/demo.gif)
 
+## Remote execution (GitHub Actions)
+
+pipelight can install a GitHub Actions workflow and composite action that build
+and run pipelight itself, dispatch pipelines to GitHub Actions, and hand
+pipelines off transparently from `pipelight run`.
+
+```console
+pipelight remote install github-actions --schedule "0 3 * * *"
+pipelight remote run --pipeline ci
+```
+
+See [REMOTE_EXECUTION.md](REMOTE_EXECUTION.md) for workflow inputs, runner
+labels, scheduling, transparent `options.remote` configuration, matrix
+generation, and Nix usage.
+
 ## Define pipelines with a configuration language
 
 Fold your bash commands into an object `Pipeline{ Step{ Command }}`.

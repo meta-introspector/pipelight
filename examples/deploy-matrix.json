@@ -1,0 +1,30 @@
+{
+  "matrix": {
+    "include": [
+      {
+        "name": "deploy-pages",
+        "system": "x86_64-linux",
+        "attr": "githubActions.checks.x86_64-linux.deployPages",
+        "os": ["ubuntu-24.04"]
+      },
+      {
+        "name": "deploy-vercel",
+        "system": "x86_64-linux",
+        "attr": "githubActions.checks.x86_64-linux.deployVercel",
+        "os": ["ubuntu-24.04"]
+      },
+      {
+        "name": "deploy-huggingface",
+        "system": "x86_64-linux",
+        "attr": "githubActions.checks.x86_64-linux.deployHuggingFace",
+        "os": ["ubuntu-24.04"]
+      },
+      {
+        "name": "provision-aws",
+        "system": "x86_64-linux",
+        "attr": "githubActions.checks.x86_64-linux.provisionAws",
+        "os": ["ubuntu-24.04"]
+      }
+    ]
+  }
+}

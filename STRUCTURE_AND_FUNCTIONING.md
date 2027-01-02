@@ -57,6 +57,20 @@ execution workflow.
 Define the command line sub-command, options and arguments. Makes extensive use
 of [Clap.rs](https://docs.rs/clap/latest/clap/)
 
+The `remote` subcommands (`remote install`, `remote run`, `remote generate`)
+are implemented in `cli/src/remote_exec`. `pipelight run` consults
+`cli/src/remote_exec/transparent.rs` before local execution and dispatches to
+GitHub Actions when a pipeline or environment selects a remote provider.
+
+## remote crate
+
+**Remote execution backends and installers**
+
+`pipelight_remote` holds the `RemoteConfig` schema, the `Backend` trait, the
+GitHub Actions `gh`-based implementation, and the installer for the generated
+workflow/composite action. It is shared by the CLI and by the config crates so
+`options.remote` can be deserialized alongside the existing pipeline options.
+
 ## switch crate
 
 **A switch/case over commands line args**

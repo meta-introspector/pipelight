@@ -6,6 +6,7 @@
 pub mod actions;
 mod builder;
 pub mod globals;
+mod remote_exec;
 pub mod services;
 pub mod switch;
 

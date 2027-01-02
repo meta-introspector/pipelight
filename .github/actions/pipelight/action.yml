@@ -1,0 +1,45 @@
+name: pipelight
+description: Build pipelight and run a pipelight command on GitHub Actions.
+
+inputs:
+  command:
+    description: Pipelight command to run (for example trigger or run <pipeline>).
+    required: false
+    default: trigger
+  manifest:
+    description: Pipelight manifest passed with --config.
+    required: false
+    default: "pipelight.yml"
+  ref:
+    description: Pipelight source ref to build when pipelight-path is empty.
+    required: false
+    default: "master"
+  repo:
+    description: Pipelight source repository.
+    required: false
+    default: "https://github.com/meta-introspector/pipelight.git"
+  pipelight-path:
+    description: Existing pipelight binary. When empty, the CLI is built from source.
+    required: false
+    default: ""
+  cache-dir:
+    description: Directory used to cache the pipelight source and binary.
+    required: false
+    default: "~/.cache/pipelight-action"
+  extra-args:
+    description: Extra arguments appended to the pipelight command.
+    required: false
+    default: ""
+
+runs:
+  using: composite
+  steps:
+    - uses: meta-introspector/pipelight/pipelight-action@master
+      with:
+        command: ${{ inputs.command }}
+        manifest: ${{ inputs.manifest }}
+        ref: ${{ inputs.ref }}
+        repo: ${{ inputs.repo }}
+        pipelight-path: ${{ inputs.pipelight-path }}
+        cache-dir: ${{ inputs.cache-dir }}
+        extra-args: ${{ inputs.extra-args }}

@@ -74,6 +74,7 @@ impl PreCommands {
                     }
                 }
             }
+            PreCommands::Remote(e) => crate::remote_exec::execute(e)?,
         }
         Ok(())
     }
